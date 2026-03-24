@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="admin-page">
+
+    <!-- NASLOV -->
+    <div class="admin-title-box">
+        <h2>Zakazani termini</h2>
+    </div>
+
+    <!-- TABELA -->
+    <div class="table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Ime</th>
+                    <th>Telefon</th>
+                    <th>Usluga</th>
+                    <th>Datum</th>
+                    <th>Vreme</th>
+                    <th class="text-center">Akcije</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in appointments %}
+                <tr>
+                    <td>{{ a.fullname }}</td>
+                    <td>{{ a.phone }}</td>
+                    <td>{{ a.service }}</td>
+                    <td>{{ a.date }}</td>
+                    <td>{{ a.time }}</td>
+                    <td class="text-center">
+
+                        <!-- IZMENI -->
+                        <a href="/edit/{{ a.id }}" class="action-icon edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+
+                        <!-- OBRIŠI -->
+                        <form action="/delete/{{ a.id }}" method="POST" class="d-inline">
+                            <button type="submit" class="action-icon delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- LOGOUT -->
+    <div class="logout-box">
+        <a href="/logout" class="btn-admin">Odjavi se</a>
+    </div>
+
+</div>
+
+</body>
+</html>

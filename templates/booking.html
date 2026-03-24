@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zakazivanje termina</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="container mt-5">
+
+<div class="booking-container mx-auto">
+
+    <h1 class="text-center mb-4">Zakazivanje termina</h1>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label for="fullname" class="form-label">Ime i prezime</label>
+            <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                class="form-control"
+                placeholder="Unesite ime i prezime"
+                required
+                pattern="[A-Za-z ]+">
+        </div>
+
+        <div class="mb-3">
+            <label for="phone" class="form-label">Broj telefona</label>
+            <input
+                type="text"
+                id="phone"
+                name="phone"
+                class="form-control"
+                placeholder="06X XXX XXXX"
+                required
+                maxlength="10"
+                pattern="[0-9]+">
+        </div>
+
+        <div class="mb-3">
+            <label for="service" class="form-label">Usluga</label>
+            <select id="service" name="service" class="form-select" required>
+                {% for s in services %}
+                <option value="{{ s.id }}">{{ s.name }} – {{ s.price }} RSD</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="date" class="form-label">Datum</label>
+            <input type="date" id="date" name="date" class="form-control" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="time" class="form-label">Vreme</label>
+            <input type="time" id="time" name="time" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-pink w-100">
+            Zakaži
+        </button>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+            <p class="mt-3 text-center {{ cat }}">{{ msg }}</p>
+        {% endfor %}
+        {% endwith %}
+
+    </form>
+
+</div>
+
+</body>
+</html>
